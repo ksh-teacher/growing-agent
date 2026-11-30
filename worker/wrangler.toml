@@ -21,4 +21,4 @@ MOCK_MODE = "0"
 [[d1_databases]]
 binding = "DB"
 database_name = "growing-agent"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "c6f9b40b-efb0-4a63-a73c-f23c439e0725"
