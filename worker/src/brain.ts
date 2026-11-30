@@ -252,8 +252,13 @@ export interface HistoryItem {
   content: string;
 }
 
+function todayKst(): string {
+  return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "full" }).format(new Date());
+}
+
 function answerSystem(label: string, rules: string[], clone: CloneRow | null): string {
   let s = `당신은 고등학생 팀장의 지시를 처리하는 AI 팀원입니다. 이번 일은 메인 에이전트가 당신(${label})에게 배정했습니다.
+- 오늘은 한국 시간으로 ${todayKst()}입니다. '오늘', '내일' 같은 말은 이 날짜를 기준으로 해석합니다.
 - 한국어 존댓말로, 고등학생이 이해하기 쉽게 답합니다. 필요한 만큼만 길게 씁니다.
 - 모르는 사실은 지어내지 않고 모른다고 말합니다.
 - 실명, 연락처, 학번 같은 개인정보를 묻거나 결과물에 넣지 않습니다.
@@ -304,7 +309,8 @@ export async function answer(
   let output = 0;
   let searches = 0;
   const texts: string[] = [];
-  const sources = new Map<string, string>();
+  const sources = new Map<string, string>(); // 답변이 인용한 출처
+  const searched = new Map<string, string>(); // 검색으로 찾은 결과 (인용이 없을 때 대신 보여 줌)
 
   for (let i = 0; i < 4; i++) {
     const res = await client.beta.messages.create({
@@ -326,6 +332,8 @@ export async function answer(
         for (const c of b.citations ?? []) {
           if (c.type === "web_search_result_location") sources.set(c.url, c.title ?? c.url);
         }
+      } else if (b.type === "web_search_tool_result" && Array.isArray(b.content)) {
+        for (const item of b.content) searched.set(item.url, item.title || item.url);
       }
     }
     if (res.stop_reason === "refusal") {
@@ -338,7 +346,7 @@ export async function answer(
 
   return {
     text: texts.join("").trim() || "(답변이 비어 있습니다.)",
-    sources: [...sources].map(([url, title]) => ({ url, title })),
+    sources: [...(sources.size ? sources : searched)].slice(0, 5).map(([url, title]) => ({ url, title })),
     usage: { input, output, cost: costUsd(model, input, output) + searches * 0.01 },
   };
 }
