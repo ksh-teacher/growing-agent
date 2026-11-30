@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script>window.STILL=location.search.includes("still");if(STILL)document.documentElement.classList.add("still")</script>
+<style>html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still .step{opacity:1!important;transform:none!important}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시안 3 · 프로 대시보드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com/3.4.5"></script>
+<style>
+body{font-family:"Noto Sans KR",system-ui,sans-serif}
+.beam{stroke-dasharray:6 200;animation:flow 1.8s linear infinite}
+@keyframes flow{from{stroke-dashoffset:206}to{stroke-dashoffset:0}}
+.border-beam{position:relative}
+.border-beam::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),transparent 70%,#8b5cf6,#3b82f6,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.grid-bg{background-image:radial-gradient(#e4e4e7 1px,transparent 1px);background-size:18px 18px}
+</style>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+<div class="flex min-h-screen">
+  <aside class="w-60 border-r border-zinc-200 bg-white p-4 flex flex-col gap-1">
+    <div class="flex items-center gap-2 px-2 py-3 font-semibold"><span class="grid place-items-center w-8 h-8 rounded-lg bg-zinc-900 text-white text-sm">🌱</span>성장형 에이전트</div>
+    <div class="text-xs text-zinc-400 px-2 mt-3 mb-1">작업</div>
+    <a class="px-3 py-2 rounded-md bg-zinc-100 font-medium text-sm">지시하기</a>
+    <a class="px-3 py-2 rounded-md text-zinc-600 text-sm">성장 대시보드</a>
+    <a class="px-3 py-2 rounded-md text-zinc-600 text-sm">팀원 명부</a>
+    <a class="px-3 py-2 rounded-md text-zinc-600 text-sm flex justify-between">규칙과 승인<span class="text-[10px] px-1.5 rounded bg-violet-100 text-violet-700">1</span></a>
+    <div class="mt-auto rounded-lg border border-zinc-200 p-3 text-xs text-zinc-500">3-2 · 에이전트<div class="mt-2 h-1.5 rounded bg-zinc-100"><div class="h-full w-full rounded bg-gradient-to-r from-violet-500 to-blue-500"></div></div><div class="mt-1">2단계 · 통계 정책</div></div>
+  </aside>
+  <main class="flex-1 p-6 grid gap-5 grid-cols-[1.25fr_1fr] content-start">
+    <div class="col-span-2 flex items-end justify-between">
+      <div><p class="text-sm text-zinc-500">안녕하세요, 팀장님</p><h1 class="text-2xl font-semibold tracking-tight">오늘의 지시와 성장</h1></div>
+      <div class="flex gap-2"><button class="text-sm px-3 py-2 rounded-md border border-zinc-200 bg-white">기록 내보내기</button><button class="text-sm px-3 py-2 rounded-md bg-zinc-900 text-white">새 지시</button></div>
+    </div>
+    <div class="col-span-2 grid grid-cols-4 gap-4">
+      <div class="rounded-xl border border-zinc-200 bg-white p-4"><p class="text-sm text-zinc-500">누적 지시</p><p class="text-3xl font-semibold tracking-tight mt-1 tick" data-n="19">0</p><p class="text-xs text-emerald-600 mt-1">+8 오늘</p></div>
+      <div class="rounded-xl border border-zinc-200 bg-white p-4 border-beam"><p class="text-sm text-zinc-500">라우팅 적중률</p><p class="text-3xl font-semibold tracking-tight mt-1 tick" data-n="87.5" data-s="%">0</p><p class="text-xs text-zinc-500 mt-1">처음 배정에서 👍</p></div>
+      <div class="rounded-xl border border-zinc-200 bg-white p-4"><p class="text-sm text-zinc-500">질문당 비용</p><p class="text-3xl font-semibold tracking-tight mt-1">$0.025</p><p class="text-xs text-emerald-600 mt-1">Haiku 비율 37%</p></div>
+      <div class="rounded-xl border border-zinc-200 bg-white p-4"><p class="text-sm text-zinc-500">분신 · 규칙</p><p class="text-3xl font-semibold tracking-tight mt-1">2 · 0</p><p class="text-xs text-zinc-500 mt-1">웹 검색, 코드 실행</p></div>
+    </div>
+    <section class="rounded-xl border border-zinc-200 bg-white overflow-hidden">
+      <div class="px-5 py-3 border-b border-zinc-100 text-sm font-medium">대화</div>
+      <div class="p-5 space-y-4">
+        <div class="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-zinc-900 text-white px-4 py-2.5 text-sm">축제 부스 운영 계획을 시간표와 역할 분담까지 짜줘</div>
+        <div class="rounded-xl border border-zinc-200">
+          <div class="flex flex-wrap items-center gap-2 px-4 py-3 border-b border-zinc-100 text-xs">
+            <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white font-medium">Sonnet 5.5</span>
+            <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600">기획·판단 · 보통</span>
+            <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700">과거 사례 3건</span>
+            <span class="ml-auto text-zinc-400">$0.018 · 15.8s</span>
+          </div>
+          <div class="px-4 py-3 text-sm leading-7"><p class="font-medium">축제 부스 운영 계획</p>
+            <table class="w-full text-[13px] mt-2"><thead class="text-zinc-500"><tr class="border-b border-zinc-100"><th class="text-left py-1.5 font-normal">시간</th><th class="text-left font-normal">할 일</th><th class="text-left font-normal">담당</th></tr></thead>
+            <tbody><tr class="border-b border-zinc-100"><td class="py-1.5">09:00</td><td>설치·재료 점검</td><td>전원</td></tr><tr class="border-b border-zinc-100"><td class="py-1.5">10:00</td><td>개장, 계산·조리 1조</td><td>A조</td></tr><tr><td class="py-1.5">13:00</td><td>교대 2조, 재고 확인</td><td>B조</td></tr></tbody></table></div>
+          <div class="flex gap-2 px-4 pb-3"><button class="text-xs px-2.5 py-1.5 rounded-md border border-zinc-200">👍 만족</button><button class="text-xs px-2.5 py-1.5 rounded-md border border-zinc-200">👎 아쉬움</button><button class="text-xs px-2.5 py-1.5 rounded-md border border-zinc-200">⬆ 더 높은 모델로</button></div>
+        </div>
+        <div class="flex gap-2"><input class="flex-1 rounded-md border border-zinc-200 px-3 py-2 text-sm" placeholder="무엇을 맡길까요?" /><button class="rounded-md bg-zinc-900 text-white text-sm px-4">보내기</button></div>
+      </div>
+    </section>
+    <section class="grid gap-5 content-start">
+      <div class="rounded-xl border border-zinc-200 bg-white p-5 grid-bg">
+        <p class="text-sm font-medium mb-3">라우팅 흐름</p>
+        <svg viewBox="0 0 360 170" class="w-full">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+          <path d="M70 85 L150 85" stroke="#e4e4e7" stroke-width="2"/><path d="M70 85 L150 85" stroke="url(#g)" stroke-width="3" class="beam" stroke-linecap="round"/>
+          <path d="M210 85 C250 85 250 30 290 30" fill="none" stroke="#e4e4e7" stroke-width="2"/>
+          <path d="M210 85 L290 85" fill="none" stroke="#e4e4e7" stroke-width="2"/><path d="M210 85 L290 85" fill="none" stroke="url(#g)" stroke-width="3" class="beam" stroke-linecap="round" style="animation-delay:.6s"/>
+          <path d="M210 85 C250 85 250 140 290 140" fill="none" stroke="#e4e4e7" stroke-width="2"/>
+          <g><rect x="10" y="62" width="60" height="46" rx="12" fill="#fff" stroke="#e4e4e7"/><text x="40" y="90" text-anchor="middle" font-size="12">지시</text></g>
+          <g><rect x="150" y="58" width="60" height="54" rx="14" fill="#18181b"/><text x="180" y="82" text-anchor="middle" font-size="11" fill="#fff">라우터</text><text x="180" y="98" text-anchor="middle" font-size="10" fill="#a1a1aa">Haiku</text></g>
+          <g><rect x="290" y="12" width="64" height="36" rx="10" fill="#fff" stroke="#e4e4e7"/><text x="322" y="35" text-anchor="middle" font-size="11" fill="#059669">Haiku</text></g>
+          <g><rect x="290" y="67" width="64" height="36" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="322" y="90" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="600">Sonnet</text></g>
+          <g><rect x="290" y="122" width="64" height="36" rx="10" fill="#fff" stroke="#e4e4e7"/><text x="322" y="145" text-anchor="middle" font-size="11" fill="#7c3aed">Opus</text></g>
+        </svg>
+      </div>
+      <div class="rounded-xl border border-zinc-200 bg-white p-5">
+        <div class="flex justify-between items-center mb-2"><p class="text-sm font-medium">통계 정책</p><span class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">2단계</span></div>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-3"><span class="w-24 text-zinc-500">인사·잡담</span><div class="flex-1 h-2 rounded bg-zinc-100"><div class="h-full w-full rounded bg-emerald-500"></div></div><span class="text-xs w-16 text-right">Haiku 6/6</span></div>
+          <div class="flex items-center gap-3"><span class="w-24 text-zinc-500">기획·판단</span><div class="flex-1 h-2 rounded bg-zinc-100"><div class="h-full w-1/6 rounded bg-blue-500"></div></div><span class="text-xs w-16 text-right">모으는 중</span></div>
+          <div class="flex items-center gap-3"><span class="w-24 text-zinc-500">설명</span><div class="flex-1 h-2 rounded bg-zinc-100"><div class="h-full w-1/6 rounded bg-blue-500"></div></div><span class="text-xs w-16 text-right">모으는 중</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+document.querySelectorAll('.tick').forEach(el=>{if(STILL){el.textContent=el.dataset.n+(el.dataset.s||'');return}const n=+el.dataset.n,s=el.dataset.s||'',d=1400,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(String(n).includes('.')?(n*e).toFixed(1):Math.round(n*e))+s;if(k<1)requestAnimationFrame(f)})(t0)});
+</script>
+</body>
+</html>

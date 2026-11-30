@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>성장형 에이전트</title>
   <meta name="description" content="학생은 팀장, AI는 팀원. 지시를 Haiku·Sonnet·Opus에 나눠 맡기고, 쓸수록 판단이 자라는 에이전트." />
+  <meta name="theme-color" content="#06110c" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🌱</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <script src="config.js"></script>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"></div>
+
   <!-- 입장 화면 -->
   <section id="login" class="login" hidden>
-    <div class="login-card">
-      <div class="logo">🌱</div>
+    <div class="glass login-card">
+      <div class="logo" aria-hidden="true">🌱</div>
       <h1>성장형 에이전트</h1>
-      <p class="sub">학생은 <b>팀장</b>, AI는 <b>팀원</b>입니다. 지시할수록 팀이 자랍니다.</p>
+      <p class="sub">학생은 <b>팀장</b>, AI는 <b>팀원</b>입니다.<br />지시하고 평가할수록 우리 반 에이전트가 자랍니다.</p>
       <form id="login-form">
         <label>반 코드<input id="in-class" autocomplete="off" required placeholder="선생님이 알려 준 코드" /></label>
         <label>팀 이름 (별명)<input id="in-team" maxlength="20" required placeholder="예: 해바라기팀" /></label>
@@ -27,98 +30,111 @@
           <label>Worker 주소<input id="in-server" placeholder="https://growing-agent.xxx.workers.dev" /></label>
         </details>
         <p class="hint">실명, 학번, 연락처는 입력하지 마세요.</p>
-        <button type="submit" class="btn primary">입장하기</button>
+        <button type="submit" class="btn primary big">입장하기</button>
         <p id="login-error" class="error" role="alert"></p>
       </form>
     </div>
   </section>
 
   <!-- 본 화면 -->
-  <div id="app" hidden>
+  <div id="app" class="wrap" hidden>
     <header class="top">
-      <div class="brand">🌱 <span>성장형 에이전트</span></div>
+      <div class="brand"><i aria-hidden="true">🌱</i><span>성장형 에이전트</span></div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="chat" aria-selected="true">지시하기</button>
+        <button role="tab" data-tab="growth">성장 정원</button>
+        <button role="tab" data-tab="team">팀원</button>
+        <button role="tab" data-tab="approve">규칙·승인 <span id="pending-dot" class="dot" hidden></span></button>
+        <button role="tab" data-tab="settings">설정</button>
+      </nav>
       <div class="top-info">
-        <span id="stage-badge" class="badge">0단계</span>
         <span id="mock-badge" class="badge warn" hidden title="Claude를 부르지 않고 연습용 답을 돌려줍니다">모의 모드</span>
         <span id="who" class="who"></span>
       </div>
     </header>
 
-    <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="chat" aria-selected="true">지시하기</button>
-      <button role="tab" data-tab="growth">성장 대시보드</button>
-      <button role="tab" data-tab="team">팀원 명부</button>
-      <button role="tab" data-tab="approve">규칙과 승인 <span id="pending-dot" class="dot" hidden></span></button>
-      <button role="tab" data-tab="settings">설정</button>
-    </nav>
-
     <main>
       <!-- 지시하기 -->
       <section id="tab-chat" class="tab active">
-        <div id="chat" class="chat" aria-live="polite">
-          <div class="empty" id="chat-empty">
-            <h2>팀장님, 무엇을 맡길까요?</h2>
-            <p>메인 에이전트가 지시를 읽고 <b class="c-haiku">Haiku</b>, <b class="c-sonnet">Sonnet</b>, <b class="c-opus">Opus</b> 중 누구에게 맡길지 정합니다. 답이 끝나면 👍·👎로 평가해 주세요. 평가가 쌓일수록 판단이 정확해집니다.</p>
-            <div class="examples" id="examples"></div>
+        <div class="chat-layout">
+          <div class="glass chat-panel">
+            <div id="chat" class="chat" aria-live="polite">
+              <div class="empty" id="chat-empty">
+                <h2>팀장님, 무엇을 맡길까요?</h2>
+                <p>메인 에이전트가 지시를 읽고 <b class="c-haiku">Haiku</b>, <b class="c-sonnet">Sonnet</b>, <b class="c-opus">Opus</b> 중 누구에게 맡길지 정합니다. 답이 끝나면 👍·👎로 평가해 주세요. 평가가 쌓일수록 판단이 정확해지고 나무가 자랍니다.</p>
+                <div class="examples" id="examples"></div>
+              </div>
+            </div>
+            <form id="composer" class="composer">
+              <textarea id="instruction" rows="1" maxlength="2000" placeholder="팀장님, 무엇을 맡길까요? (Enter 보내기 · Shift+Enter 줄바꿈)"></textarea>
+              <button type="submit" class="btn primary" id="send">보내기</button>
+            </form>
           </div>
+          <aside class="glass garden-mini">
+            <div class="stage-row">
+              <div><div class="muted small">우리 반 에이전트</div><h2 class="stage-title" id="mini-stage">0단계 · 맨손</h2></div>
+              <div class="steps" id="mini-steps"><span></span><span></span><span></span></div>
+            </div>
+            <svg class="tree" id="tree-mini" viewBox="0 0 400 250" role="img" aria-label="우리 반 성장 나무"></svg>
+            <div class="kpis three" id="mini-kpis"></div>
+            <div class="chart small-chart" id="mini-chart"></div>
+          </aside>
         </div>
-        <form id="composer" class="composer">
-          <textarea id="instruction" rows="2" maxlength="2000" placeholder="지시를 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea>
-          <button type="submit" class="btn primary" id="send">보내기</button>
-        </form>
       </section>
 
-      <!-- 성장 대시보드 -->
+      <!-- 성장 정원 -->
       <section id="tab-growth" class="tab">
-        <div class="growth-head">
-          <div class="tree-box"><svg id="tree" viewBox="0 0 240 220" role="img" aria-label="성장 나무"></svg></div>
-          <div>
-            <h2 id="stage-title">0단계 · 맨손</h2>
+        <div class="glass garden-hero">
+          <svg class="tree big" id="tree-big" viewBox="0 0 400 250" role="img" aria-label="우리 반 성장 나무"></svg>
+          <div class="hero-text">
+            <div class="muted small">우리 반 에이전트</div>
+            <h2 class="stage-title big" id="stage-title">0단계 · 맨손</h2>
             <p id="stage-desc" class="muted"></p>
-            <ol class="stages">
-              <li data-s="0"><b>맨손</b> 기본 기준으로만 판단</li>
-              <li data-s="1"><b>사례 참고</b> 비슷한 과거 지시와 평가를 참고</li>
-              <li data-s="2"><b>통계 정책</b> 만족률이 충분한 가장 싼 모델을 선택</li>
+            <ol class="stage-list" id="stage-list">
+              <li data-s="0"><b>맨손</b><span>기본 기준으로만 판단</span></li>
+              <li data-s="1"><b>사례 참고</b><span>비슷한 과거 지시와 평가를 참고</span></li>
+              <li data-s="2"><b>통계 정책</b><span>만족률이 충분한 가장 싼 모델을 선택</span></li>
             </ol>
+            <div class="legend"><span class="lg-leaf">잎 = 평가</span><span class="lg-branch">가지 = 규칙·단계</span><span class="lg-fruit">열매 = 분신</span></div>
           </div>
         </div>
-        <div class="kpis" id="kpis"></div>
+        <div class="kpis six" id="kpis"></div>
         <div class="charts">
-          <figure class="card"><figcaption>라우팅 적중률 (최근 10건 평균)</figcaption><div id="chart-hit" class="chart"></div></figure>
-          <figure class="card"><figcaption>질문당 비용 (최근 10건 평균, USD)</figcaption><div id="chart-cost" class="chart"></div></figure>
-          <figure class="card"><figcaption>누구에게 맡겼나</figcaption><div id="chart-mix"></div></figure>
-          <figure class="card"><figcaption>판단 근거</figcaption><div id="chart-source"></div></figure>
+          <figure class="glass card"><figcaption>라우팅 적중률 <span class="muted small">최근 10건 평균</span></figcaption><div id="chart-hit" class="chart"></div></figure>
+          <figure class="glass card"><figcaption>질문당 비용 <span class="muted small">최근 10건 평균, USD</span></figcaption><div id="chart-cost" class="chart"></div></figure>
+          <figure class="glass card"><figcaption>누구에게 맡겼나</figcaption><div id="chart-mix" class="chart"></div></figure>
+          <figure class="glass card"><figcaption>판단 근거</figcaption><div id="chart-source" class="chart"></div></figure>
         </div>
-        <div class="card">
+        <div class="glass card">
           <h3>분류·난이도별 통계 정책</h3>
-          <p class="muted small">한 칸의 평가가 <span id="pc-total"></span>건 이상 모이면, 평가 <span id="pc-min"></span>건 이상·만족률 <span id="pc-rate"></span>% 이상인 가장 싼 모델이 기본이 됩니다.</p>
+          <p class="muted small">한 칸의 평가가 <b id="pc-total"></b>건 이상 모이면, 평가 <b id="pc-min"></b>건 이상·만족률 <b id="pc-rate"></b>% 이상인 가장 싼 모델이 기본이 됩니다.</p>
           <div class="table-wrap"><table id="policy-table"></table></div>
         </div>
       </section>
 
-      <!-- 팀원 명부 -->
+      <!-- 팀원 -->
       <section id="tab-team" class="tab">
-        <h2>기본 팀원</h2>
+        <h2 class="sec">기본 팀원</h2>
         <div class="members" id="base-members"></div>
-        <h2>분신 (도구를 가진 전문 팀원)</h2>
+        <h2 class="sec">분신 <span class="muted small">도구를 가진 전문 팀원 · 나무의 열매</span></h2>
         <div class="members" id="clone-members"></div>
-        <h2>플러그인 목록 <span class="muted small">선생님이 허용한 도구만 분신에게 붙일 수 있습니다</span></h2>
+        <h2 class="sec">플러그인 <span class="muted small">선생님이 허용한 도구만 분신에게 붙일 수 있습니다</span></h2>
         <div class="members" id="plugins"></div>
       </section>
 
-      <!-- 규칙과 승인 -->
+      <!-- 규칙·승인 -->
       <section id="tab-approve" class="tab">
-        <h2>승인을 기다리는 것</h2>
+        <h2 class="sec">승인을 기다리는 것</h2>
         <div id="pending"></div>
-        <h2>승인된 규칙 <span class="muted small">모든 답변에 적용됩니다</span></h2>
-        <ol id="rules-approved" class="rules"></ol>
-        <h2>보류한 것</h2>
-        <ul id="rejected" class="rules muted"></ul>
+        <h2 class="sec">승인된 규칙 <span class="muted small">모든 답변에 적용됩니다</span></h2>
+        <div class="glass card"><ol id="rules-approved" class="rules"></ol></div>
+        <h2 class="sec">보류한 것</h2>
+        <div class="glass card"><ul id="rejected" class="rules muted"></ul></div>
       </section>
 
       <!-- 설정 -->
       <section id="tab-settings" class="tab">
-        <div class="card settings">
+        <div class="glass card settings">
           <h2>연결 정보</h2>
           <dl>
             <dt>서버</dt><dd id="set-server"></dd>
@@ -136,17 +152,21 @@
     </main>
   </div>
 
+  <div id="toast" class="toast" role="status" hidden></div>
+
   <template id="tpl-turn">
     <article class="turn">
       <div class="bubble me"></div>
       <div class="agent">
-        <div class="decision"></div>
+        <div class="route"></div>
         <div class="answer"></div>
         <div class="actions"></div>
       </div>
     </article>
   </template>
 
-  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script>window.STILL=location.search.includes("still");if(STILL)document.documentElement.classList.add("still")</script>
+<style>html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still .step{opacity:1!important;transform:none!important}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시안 2 · 3D 생명의 나무</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0f1f;color:#eef2ff;font-family:"Noto Sans KR",system-ui,sans-serif}
+#scene{position:fixed;inset:0}
+.hud{position:fixed;z-index:2}
+.top{top:18px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;font-size:20px;letter-spacing:-.02em;text-shadow:0 0 20px rgba(120,200,255,.5)}
+.pill{padding:8px 14px;border-radius:999px;background:rgba(15,25,50,.55);border:1px solid rgba(160,200,255,.2);backdrop-filter:blur(10px);font-size:13px}
+.panel{background:rgba(12,20,42,.62);border:1px solid rgba(160,200,255,.18);border-radius:20px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.chat{left:24px;top:76px;bottom:24px;width:430px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.me{align-self:flex-end;max-width:85%;background:#3b82f6;padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px}
+.card{border:1px solid rgba(160,200,255,.18);border-radius:16px;background:rgba(0,0,0,.25)}
+.dec{padding:12px 14px;font-size:13px;line-height:1.6;border-bottom:1px solid rgba(160,200,255,.12)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px;background:#7cb4ff;color:#081428;margin-right:6px}
+.muted{color:#9fb0d0}
+.ans{padding:12px 14px;font-size:13.5px;line-height:1.7}
+.acts{display:flex;gap:6px;padding:0 14px 12px}.acts span{font-size:12px;padding:5px 10px;border-radius:10px;border:1px solid rgba(160,200,255,.2)}
+.comp{margin-top:auto;display:flex;gap:8px}.comp div{flex:1;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(160,200,255,.2);color:#8090b0;font-size:14px}.comp b{padding:12px 16px;border-radius:14px;background:#7cb4ff;color:#081428}
+.stat{right:24px;top:76px;width:300px;padding:18px;display:grid;gap:12px}
+.lv{font-size:13px;color:#9fb0d0}.lv b{display:block;font-size:30px;font-weight:900;color:#fff;letter-spacing:-.03em;text-shadow:0 0 24px rgba(124,180,255,.7)}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5ee39a,#7cb4ff,#c39bff)}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{padding:10px;border-radius:12px;background:rgba(255,255,255,.05);font-size:12px;color:#9fb0d0}.k b{display:block;font-size:20px;color:#fff}
+.legend{right:24px;bottom:24px;padding:12px 16px;font-size:12px;display:flex;gap:14px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="hud top"><div class="brand">🌳 성장형 에이전트</div><div class="pill">3-2 · 에이전트 · 드래그해서 나무를 돌려 보세요</div></div>
+<section class="hud panel chat">
+  <div class="me">축제 부스 운영 계획을 시간표와 역할 분담까지 짜줘</div>
+  <div class="card">
+    <div class="dec"><span class="chip">Sonnet 5.5</span><span class="muted">기획·판단 · 보통 · 과거 사례 참고</span><br>일반적인 기획이라 균형형 Sonnet이 충분히 처리할 수 있어 배정했습니다.</div>
+    <div class="ans"><b>축제 부스 운영 계획</b><br>09:00 설치·점검 (전원)<br>10:00 개장, 계산·조리 1조<br>13:00 교대 2조, 재고 확인</div>
+    <div class="acts"><span>👍 만족</span><span>👎 아쉬움</span><span>⬆ 더 높은 모델로</span></div>
+  </div>
+  <div class="comp"><div>팀장님, 무엇을 맡길까요?</div><b>보내기</b></div>
+</section>
+<section class="hud panel stat">
+  <div class="lv">우리 반 에이전트<b>2단계 · 통계 정책</b></div>
+  <div class="bar"><i></i></div>
+  <div class="k"><div><b>19</b>누적 지시</div><div><b>87.5%</b>적중률</div><div><b>$0.025</b>질문당 비용</div><div><b>2</b>분신 (열매)</div></div>
+</section>
+<div class="hud panel legend"><span style="--c:#5ee39a">잎 = 평가</span><span style="--c:#ffd166">열매 = 분신</span><span style="--c:#c39bff">빛 = 규칙</span></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a0f1f,14,30);
+const cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);cam.position.set(2.2,4.2,10.5);
+const ctl=new OrbitControls(cam,canvas);ctl.target.set(1.2,3.3,0);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=.8;ctl.enablePan=false;
+scene.add(new THREE.HemisphereLight(0x9fc5ff,0x1a2a20,.9));
+const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(5,10,6);sun.castShadow=true;scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x14301f,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;ground.position.x=1.2;scene.add(ground);
+const tree=new THREE.Group();tree.position.x=1.2;scene.add(tree);
+const bark=new THREE.MeshStandardMaterial({color:0x7a5a3c,roughness:.9});
+function branch(from,dir,len,rad,depth){const to=from.clone().add(dir.clone().multiplyScalar(len));const g=new THREE.CylinderGeometry(rad*.7,rad,len,8);const m=new THREE.Mesh(g,bark);m.position.copy(from.clone().add(to).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());m.castShadow=true;tree.add(m);
+ if(depth===0){tips.push(to);return}
+ for(let i=0;i<3;i++){const a=(i/3)*Math.PI*2+depth;const nd=dir.clone().add(new THREE.Vector3(Math.cos(a)*.75,.55,Math.sin(a)*.75)).normalize();branch(to,nd,len*.68,rad*.62,depth-1)}}
+const tips=[];branch(new THREE.Vector3(0,0,0),new THREE.Vector3(0,1,0),2.2,.28,3);
+const leafMat=new THREE.MeshStandardMaterial({color:0x5ee39a,roughness:.5,emissive:0x0f3a22});
+const leafGeo=new THREE.IcosahedronGeometry(.26,0);const leaves=[];
+tips.forEach((t,i)=>{for(let j=0;j<5;j++){const l=new THREE.Mesh(leafGeo,leafMat);l.position.copy(t).add(new THREE.Vector3((Math.random()-.5)*.6,(Math.random()-.3)*.5,(Math.random()-.5)*.6));l.scale.setScalar(0);l.userData.d=(i*3+j)*.02;tree.add(l);leaves.push(l)}});
+const fruitMat=new THREE.MeshStandardMaterial({color:0xffd166,emissive:0x8a5a00,emissiveIntensity:.6});
+[tips[4],tips[17]].forEach(t=>{const f=new THREE.Mesh(new THREE.SphereGeometry(.18,24,24),fruitMat);f.position.copy(t).add(new THREE.Vector3(0,-.35,0));tree.add(f)});
+const sp=new THREE.BufferGeometry();const n=300,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*14+1.2;pos[i*3+1]=Math.random()*8;pos[i*3+2]=(Math.random()-.5)*14}sp.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const motes=new THREE.Points(sp,new THREE.PointsMaterial({color:0xc39bff,size:.06,transparent:true,opacity:.8}));scene.add(motes);
+const clock=new THREE.Clock();
+function loop(){const t=STILL?6:clock.getElapsedTime();leaves.forEach(l=>{const k=Math.min(1,Math.max(0,(t-1-l.userData.d)*2.5));l.scale.setScalar(k*(1+Math.sin(t*2+l.position.x)*.06));l.rotation.y=t*.3});motes.rotation.y=t*.03;motes.position.y=Math.sin(t*.5)*.1;ctl.update();renderer.render(scene,cam);if(!STILL)requestAnimationFrame(loop)}if(STILL){cam.position.set(4.2,5,13.2);ctl.autoRotate=false}loop();
+if(STILL){const img=new Image();img.src=renderer.domElement.toDataURL('image/png');img.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:0';document.body.prepend(img);canvas.style.visibility='hidden'}
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>

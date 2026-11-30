@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko" data-theme="synthwave">
+<head>
+<meta charset="utf-8" />
+<script>window.STILL=location.search.includes("still");if(STILL)document.documentElement.classList.add("still")</script>
+<style>html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still .step{opacity:1!important;transform:none!important}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시안 4 · 레벨업 RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com/3.4.5"></script>
+<style>
+body{font-family:"Noto Sans KR",system-ui,sans-serif}
+.pixel{font-family:"Press Start 2P",monospace}
+.glow{text-shadow:0 0 12px currentColor}
+.stars{position:fixed;inset:0;z-index:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff6,transparent),radial-gradient(2px 2px at 40% 80%,#fff5,transparent),radial-gradient(1px 1px at 85% 60%,#fff7,transparent),radial-gradient(1.5px 1.5px at 10% 70%,#fff5,transparent);pointer-events:none}
+</style>
+</head>
+<body class="min-h-screen">
+<div class="stars"></div>
+<div class="relative z-10 max-w-6xl mx-auto p-5">
+  <div class="navbar bg-base-200/70 backdrop-blur rounded-box mb-5 px-4">
+    <div class="flex-1 gap-3"><span class="text-2xl">🌱</span><span class="font-black text-xl">성장형 에이전트</span><span class="badge badge-secondary">3-2 · 에이전트</span></div>
+    <div class="flex items-center gap-3">
+      <div class="text-right"><div class="pixel text-[10px] opacity-70">EXP 7 / 8</div><progress class="progress progress-warning w-44" value="88" max="100"></progress></div>
+      <div class="avatar placeholder"><div class="bg-warning text-warning-content w-14 rounded-full ring ring-warning ring-offset-base-100 ring-offset-2 lvl"><span class="pixel text-sm">Lv2</span></div></div>
+    </div>
+  </div>
+  <div class="grid grid-cols-[1.3fr_1fr] gap-5">
+    <div class="card bg-base-200/80 backdrop-blur shadow-xl">
+      <div class="card-body gap-3">
+        <h2 class="card-title"><span class="pixel text-xs text-accent">QUEST</span> 오늘의 지시</h2>
+        <div class="chat chat-end"><div class="chat-bubble chat-bubble-primary">축제 부스 운영 계획을 시간표와 역할 분담까지 짜줘</div></div>
+        <div class="chat chat-start">
+          <div class="chat-image avatar placeholder"><div class="w-10 rounded-full bg-info text-info-content"><span class="text-xs font-bold">S</span></div></div>
+          <div class="chat-header mb-1 flex gap-2 items-center"><span class="badge badge-info">Sonnet 5.5 소환!</span><span class="badge badge-outline">기획·판단 · 보통</span><span class="badge badge-ghost">과거 사례 3건</span></div>
+          <div class="chat-bubble bg-base-300 text-base-content max-w-none block">
+            <div class="font-bold mb-1">축제 부스 운영 계획 · 팀원 8명, 10:00~16:00</div>
+            <ul class="steps steps-vertical text-sm w-full">
+              <li class="step step-primary">09:00 설치·재료 점검 (전원)</li>
+              <li class="step step-primary">10:00 개장, 계산·조리 1조</li>
+              <li class="step">13:00 교대 2조, 재고 확인</li>
+            </ul>
+          </div>
+          <div class="chat-footer mt-2 flex gap-2"><button class="btn btn-xs btn-success">👍 +1 EXP</button><button class="btn btn-xs btn-error btn-outline">👎 규칙 만들기</button><button class="btn btn-xs btn-warning btn-outline">⬆ 상위 소환</button></div>
+        </div>
+        <div class="join w-full mt-2"><input class="input input-bordered join-item flex-1" placeholder="새 퀘스트를 입력하세요" /><button class="btn btn-primary join-item">보내기</button></div>
+      </div>
+    </div>
+    <div class="flex flex-col gap-5">
+      <div class="stats stats-vertical bg-base-200/80 shadow-xl">
+        <div class="stat"><div class="stat-title">현재 레벨</div><div class="stat-value text-warning glow">2 · 통계 정책</div><div class="stat-desc">다음 목표: 규칙 1개 승인</div></div>
+        <div class="stat"><div class="stat-title">라우팅 적중률</div><div class="stat-value text-success">87.5%</div><div class="stat-desc">평가 8회</div></div>
+      </div>
+      <div class="card bg-base-200/80 shadow-xl"><div class="card-body p-5">
+        <h3 class="font-bold"><span class="pixel text-[10px] text-accent">PARTY</span> 팀원과 분신</h3>
+        <div class="grid grid-cols-3 gap-3 mt-2 text-center text-xs">
+          <div class="p-3 rounded-box bg-base-300"><div class="text-2xl">🐇</div>Haiku<div class="opacity-60">7회</div></div>
+          <div class="p-3 rounded-box bg-base-300"><div class="text-2xl">🦉</div>Sonnet<div class="opacity-60">3회</div></div>
+          <div class="p-3 rounded-box bg-base-300"><div class="text-2xl">🐉</div>Opus<div class="opacity-60">2회</div></div>
+          <div class="p-3 rounded-box bg-base-300 ring ring-accent"><div class="text-2xl">🔭</div>검색 분신<div class="opacity-60">NEW</div></div>
+          <div class="p-3 rounded-box bg-base-300 ring ring-accent"><div class="text-2xl">🧮</div>계산 분신<div class="opacity-60">NEW</div></div>
+          <div class="p-3 rounded-box border border-dashed border-base-content/30 opacity-50"><div class="text-2xl">❔</div>잠김</div>
+        </div>
+      </div></div>
+      <div class="card bg-base-200/80 shadow-xl"><div class="card-body p-5"><h3 class="font-bold"><span class="pixel text-[10px] text-accent">BADGES</span> 획득 배지</h3>
+        <div class="flex flex-wrap gap-2 mt-1"><span class="badge badge-lg badge-warning">🏅 첫 평가</span><span class="badge badge-lg badge-success">🌿 1단계 달성</span><span class="badge badge-lg badge-secondary">⭐ 2단계 달성</span><span class="badge badge-lg badge-ghost">🔒 첫 규칙</span></div></div></div>
+    </div>
+  </div>
+</div>
+<div class="toast toast-end toast-bottom z-20"><div class="alert alert-warning shadow-2xl lvup"><span class="pixel text-xs">LEVEL UP!</span><span>2단계 달성 · '인사·잡담'은 Haiku 전담</span></div></div>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script>
+if(!STILL){const { animate, stagger } = Motion;
+animate('.card, .stats', { opacity: [0, 1], y: [24, 0] }, { delay: stagger(0.12), duration: 0.6 });
+animate('.lvl', { scale: [1, 1.18, 1] }, { duration: 1.2, repeat: Infinity, repeatDelay: 1.5 });
+animate('.lvup', { opacity: [0, 1], y: [40, 0], scale: [0.8, 1] }, { delay: 1, type: 'spring', bounce: 0.5 });}
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script>window.STILL=location.search.includes("still");if(STILL)document.documentElement.classList.add("still")</script>
+<style>html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still .step{opacity:1!important;transform:none!important}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시안 1 · 성장 정원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#06110c;--glass:rgba(255,255,255,.06);--line:rgba(180,255,210,.14);--text:#e9f7ee;--muted:#9bb8a6;--leaf:#5ee39a;--leaf2:#2fbf71;--gold:#ffd166;--haiku:#5ee39a;--sonnet:#7cb4ff;--opus:#c39bff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;background:var(--bg);overflow-x:hidden}
+.aurora{position:fixed;inset:-20%;z-index:0;background:radial-gradient(40% 35% at 20% 20%,rgba(46,191,113,.35),transparent 70%),radial-gradient(35% 30% at 80% 10%,rgba(124,180,255,.25),transparent 70%),radial-gradient(45% 40% at 70% 90%,rgba(195,155,255,.22),transparent 70%);filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.08)}}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:20px 24px 32px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;letter-spacing:-.02em}
+.brand i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--leaf),#1b8f55);box-shadow:0 0 24px rgba(94,227,154,.5);font-style:normal}
+nav{display:flex;gap:6px;background:var(--glass);border:1px solid var(--line);padding:5px;border-radius:999px;backdrop-filter:blur(12px)}
+nav a{padding:7px 14px;border-radius:999px;color:var(--muted);font-size:14px;text-decoration:none}nav a.on{background:rgba(94,227,154,.16);color:var(--text)}
+.who{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.chat{padding:20px;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;max-width:75%;padding:12px 16px;border-radius:18px 18px 4px 18px;background:linear-gradient(135deg,#2fbf71,#1c8c56);box-shadow:0 8px 24px rgba(47,191,113,.35)}
+.agent{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.route{padding:14px 16px;display:grid;gap:10px;background:linear-gradient(90deg,rgba(124,180,255,.12),transparent)}
+.flow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.node{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.node.hot{color:#0b1a2e;background:var(--sonnet);border-color:transparent;font-weight:700;box-shadow:0 0 18px rgba(124,180,255,.6)}
+.beam{flex:1;height:2px;position:relative;background:rgba(255,255,255,.08);overflow:hidden;border-radius:2px}
+.beam::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,var(--sonnet),transparent);animation:beam 1.6s linear infinite}
+@keyframes beam{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}.tag.g{color:var(--leaf);background:rgba(94,227,154,.12)}
+.reason{font-size:14px;line-height:1.6}
+.answer{padding:14px 16px;font-size:14px;line-height:1.7;border-top:1px solid var(--line)}
+.answer h4{margin:0 0 6px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500}
+.acts{display:flex;gap:8px;padding:0 16px 16px}.btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);padding:7px 12px;border-radius:12px;font-size:13px}
+.composer{display:flex;gap:10px;margin-top:4px}.composer input{flex:1;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--text);font:inherit}
+.send{border:0;border-radius:14px;padding:0 20px;font-weight:700;color:#06110c;background:linear-gradient(135deg,var(--leaf),#b6f7d1);box-shadow:0 0 24px rgba(94,227,154,.45)}
+.garden{padding:18px;display:grid;gap:14px}
+.stage{display:flex;justify-content:space-between;align-items:center}
+.stage h2{margin:0;font-size:22px;font-weight:900;background:linear-gradient(90deg,var(--leaf),var(--gold));-webkit-background-clip:text;color:transparent}
+.steps{display:flex;gap:6px}.steps span{width:42px;height:6px;border-radius:6px;background:rgba(255,255,255,.1)}.steps span.on{background:linear-gradient(90deg,var(--leaf),var(--gold));box-shadow:0 0 10px rgba(94,227,154,.6)}
+.tree{height:250px;border-radius:18px;background:radial-gradient(60% 70% at 50% 100%,rgba(94,227,154,.18),transparent 70%)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.kpi b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em}.kpi span{font-size:12px;color:var(--muted)}
+#chart{height:150px}
+.toast{position:fixed;right:28px;bottom:26px;z-index:3;padding:14px 18px;border-radius:16px;background:rgba(8,30,18,.9);border:1px solid rgba(255,209,102,.5);box-shadow:0 0 40px rgba(255,209,102,.35);font-size:14px}
+.toast b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<div class="wrap">
+  <header>
+    <div class="brand"><i>🌱</i>성장형 에이전트</div>
+    <nav><a class="on">지시하기</a><a>성장 정원</a><a>팀원</a><a>규칙·승인</a></nav>
+    <div class="who">3-2 · 에이전트</div>
+  </header>
+  <div class="grid">
+    <section class="glass chat">
+      <div class="me">축제 부스 운영 계획을 시간표와 역할 분담까지 짜줘</div>
+      <div class="agent">
+        <div class="route">
+          <div class="flow"><span class="node">지시</span><span class="beam"></span><span class="node">라우터 · Haiku</span><span class="beam"></span><span class="node hot">Sonnet 5.5</span></div>
+          <div class="tags"><span class="tag">기획·판단 · 보통</span><span class="tag g">과거 사례 3건 참고</span><span class="tag">$0.018 · 15.8초</span></div>
+          <div class="reason">일반적인 기획이라 균형형 Sonnet이 충분히 처리할 수 있어 배정했습니다.</div>
+        </div>
+        <div class="answer">
+          <h4>축제 부스 운영 계획 (기본 틀)</h4>
+          팀원 8명, 하루 운영(10:00~16:00)으로 가정했어요.
+          <table><tr><th>시간</th><th>할 일</th><th>담당</th></tr><tr><td>09:00</td><td>부스 설치·재료 점검</td><td>전원</td></tr><tr><td>10:00</td><td>개장, 계산·조리 교대 1조</td><td>A조</td></tr><tr><td>13:00</td><td>교대 2조, 재고 확인</td><td>B조</td></tr></table>
+        </div>
+        <div class="acts"><button class="btn">👍 만족</button><button class="btn">👎 아쉬움</button><button class="btn">⬆ 더 높은 모델로</button></div>
+      </div>
+      <div class="composer"><input placeholder="팀장님, 무엇을 맡길까요?" /><button class="send">보내기</button></div>
+    </section>
+    <aside class="glass garden">
+      <div class="stage"><div><div class="who">우리 반 에이전트</div><h2>2단계 · 통계 정책</h2></div><div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span></div></div>
+      <svg class="tree" id="tree" viewBox="0 0 400 250"></svg>
+      <div class="kpis">
+        <div class="kpi"><b data-n="19">0</b><span>누적 지시</span></div>
+        <div class="kpi"><b data-n="87.5" data-s="%">0</b><span>라우팅 적중률</span></div>
+        <div class="kpi"><b data-n="2">0</b><span>분신</span></div>
+      </div>
+      <div id="chart"></div>
+    </aside>
+  </div>
+</div>
+<div class="toast">🎉 <b>레벨 업!</b> '인사·잡담'은 이제 통계로 Haiku에게 맡겨요</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script>
+// 나무: 줄기와 가지를 그린 뒤 잎이 피어나는 애니메이션
+const svg=document.getElementById('tree');const NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+const defs=el('defs',{});defs.innerHTML='<linearGradient id="tr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b6b4a"/><stop offset="1" stop-color="#5a4330"/></linearGradient><radialGradient id="lf"><stop offset="0" stop-color="#b6f7d1"/><stop offset="1" stop-color="#2fbf71"/></radialGradient>';
+el('ellipse',{cx:200,cy:236,rx:120,ry:9,fill:'rgba(94,227,154,.15)'});
+const paths=['M200 236 C198 190 204 150 200 96','M200 170 C178 150 160 140 132 128','M201 150 C226 132 246 122 272 112','M200 124 C186 104 176 92 160 80','M200 118 C216 100 228 90 246 78','M168 140 C156 124 150 112 140 100','M240 126 C254 112 262 100 270 88'];
+const strokes=paths.map((d,i)=>el('path',{d,fill:'none',stroke:'url(#tr)','stroke-width':i?5-i*.4:12,'stroke-linecap':'round'}));
+let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;
+const tips=[[200,96],[132,128],[272,112],[160,80],[246,78],[140,100],[270,88],[200,70]];
+const leaves=[];for(let i=0;i<70;i++){const[x,y]=tips[i%tips.length];leaves.push(el('circle',{cx:x+(r()-.5)*70,cy:y+(r()-.5)*50,r:5+r()*7,fill:'url(#lf)',opacity:.9}))}
+const fruits=[[150,112],[258,100]].map(([x,y])=>el('circle',{cx:x,cy:y,r:7,fill:'#ffd166',stroke:'#fff3c4','stroke-width':2}));
+strokes.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+const tl=gsap.timeline();tl.to(strokes,{strokeDashoffset:0,duration:1.1,stagger:.12,ease:'power2.out'})
+.from(leaves,{scale:0,transformOrigin:'center',duration:.5,stagger:.012,ease:'back.out(3)'},'-=.4')
+.from(fruits,{scale:0,transformOrigin:'center',duration:.6,stagger:.2,ease:'elastic.out(1,.4)'});
+if(STILL){tl.progress(1);}
+gsap.to(leaves,{y:'+=2',duration:2,repeat:-1,yoyo:true,ease:'sine.inOut',stagger:{each:.05,from:'random'}});
+document.querySelectorAll('[data-n]').forEach(b=>{if(STILL){b.textContent=b.dataset.n+(b.dataset.s||'');return}const o={v:0};gsap.to(o,{v:+b.dataset.n,duration:1.6,ease:'power3.out',onUpdate:()=>b.textContent=(b.dataset.n.includes('.')?o.v.toFixed(1):Math.round(o.v))+(b.dataset.s||'')})});
+if(!STILL)gsap.from('.toast',{y:40,opacity:0,delay:1.8,duration:.8,ease:'back.out(2)'});
+const c=echarts.init(document.getElementById('chart'));
+c.setOption({grid:{left:34,right:10,top:34,bottom:22},xAxis:{type:'category',data:[1,2,3,4,5,6,7,8],axisLine:{lineStyle:{color:'#2a4a38'}},axisLabel:{color:'#9bb8a6'}},yAxis:{type:'value',max:100,splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}},axisLabel:{color:'#9bb8a6'}},
+title:{text:'라우팅 적중률',textStyle:{color:'#e9f7ee',fontSize:13,fontWeight:500},left:0,top:0},
+series:[{type:'line',smooth:true,data:[100,100,100,100,100,100,100,87.5],symbolSize:6,lineStyle:{width:3,color:'#5ee39a',shadowBlur:12,shadowColor:'rgba(94,227,154,.7)'},itemStyle:{color:'#5ee39a'},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(94,227,154,.4)'},{offset:1,color:'rgba(94,227,154,0)'}])}}],animation:!STILL,animationDuration:1800});
+</script>
+</body>
+</html>
