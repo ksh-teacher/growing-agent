@@ -71,8 +71,26 @@
       s.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>");
     const out = [];
     let list = null;
-    const flush = () => { if (list) { out.push(`<${list.t}>${list.items.map((i) => `<li>${inline(i)}</li>`).join("")}</${list.t}>`); list = null; } };
+    let table = null;
+    const cells = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => inline(c.trim()));
+    const flushTable = () => {
+      if (!table) return;
+      const [head, ...body] = table;
+      out.push(`<div class="table-wrap"><table><thead><tr>${cells(head).map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${body
+        .map((r) => `<tr>${cells(r).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      table = null;
+    };
+    const flushList = () => { if (list) { out.push(`<${list.t}>${list.items.map((i) => `<li>${inline(i)}</li>`).join("")}</${list.t}>`); list = null; } };
+    const flush = () => { flushList(); flushTable(); };
     for (const line of text.split("\n")) {
+      if (/^\s*\|.*\|\s*$/.test(line)) {
+        flushList();
+        if (/^\s*\|[\s:|-]+\|\s*$/.test(line)) continue; // 표 구분선
+        (table = table || []).push(line);
+        continue;
+      }
+      flushTable();
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { flush(); out.push("<hr>"); continue; }
       const ul = line.match(/^\s*[-*•]\s+(.*)/);
       const ol = line.match(/^\s*\d+[.)]\s+(.*)/);
       const h = line.match(/^#{1,4}\s+(.*)/);
